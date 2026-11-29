@@ -109,6 +109,7 @@ bash tests/run_web.sh
 | Plano visual del salón y metas de ventas | logica_80, web_80 | 080 | Planos, PdfPlano, Metas (editor: `public/assets/mod_plano.js` + `mod_plano.css`, prefijo `pl-`; metas: `mod_metas.css`, prefijo `mt-`) |
 | Conector con el Panel Tukán Central (SSO, estado, solo central, `deploy/conectar_central.sh`) | logica_95, web_95 | 095 | TukanCentral, TukanCentralRechazo (entrada `public/tukan_central.php`, fuera del enrutador) |
 | Panel Tukán Central v2 (capacidades, clientes, cliente, cotizar, planes, solicitudes, finanzas, ejecutar; SSO con `ir`) | logica_96, web_96 | 096 | TukanCentralV2, TukanCentralError |
+| Lecturas del bot de soporte por el Central (`consultar_agenda` → `resultado.mensajes` de WhatsApp; solo leen) | logica_96b, web_96b | — | TukanCentralLectura (+ gancho en TukanCentralV2::ejecutar) |
 | Pausar y borrar clientes (Anexo A: pausar, papelera, restaurar, purga a los 30 días) | logica_97, web_97 | 097 | Papelera (+ `public/index.php`, `prueba_terminada`, `admin_negocios` con filtro Papelera) |
 
 ## Ayuda e IA (110) — reglas para programar
