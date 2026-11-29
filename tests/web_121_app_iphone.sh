@@ -30,7 +30,8 @@ get "r=login" > /dev/null
 no_contiene "Navegador normal: sin la marca tukan-ios" "$TMP/pag.html" "tukan-ios"
 iphone; get "r=login" > /dev/null
 contiene "Con TukanIOS en el navegador: <body> con la clase tukan-ios" "$TMP/pag.html" "tukan-ios"
-contiene "… la pantalla de entrar sigue igual" "$TMP/pag.html" "Solicitar demo"
+no_contiene "… Entrar sin «Solicitar demo» (29 nov 2026: la app no pide demos)" "$TMP/pag.html" "Solicitar demo"
+contiene "… y dice que la cuenta la da el negocio" "$TMP/pag.html" "Pídesela al dueño o al administrador"
 web; rm -f "$JAR"
 get "r=login&app=ios" > /dev/null
 contiene "?app=ios deja la cookie canal=ios" "$JAR" "canal"
@@ -53,9 +54,10 @@ no_contiene "Web: sin la marca tukan-ios" "$TMP/pag.html" "tukan-ios"
 iphone
 check "iPhone: Mi plan abre" "200" "$(get "r=planes")"
 contiene "iPhone: <body> con tukan-ios" "$TMP/pag.html" "tukan-ios"
-contiene "iPhone: muestra el plan" "$TMP/pag.html" "Plan <strong>Básico</strong>"
-contiene "iPhone: muestra hasta cuándo está activo" "$TMP/pag.html" "Pagado hasta el"
-contiene "iPhone: puede elegir los módulos incluidos en su plan (no cuesta más)" "$TMP/pag.html" "Elegir este módulo"
+contiene "iPhone: muestra el plan" "$TMP/pag.html" "Tu plan: <strong>Básico</strong>"
+contiene "iPhone: muestra hasta cuándo está activo" "$TMP/pag.html" "activo hasta el"
+no_contiene "iPhone (29 nov 2026): Mi plan solo informa, sin elegir ni pedir módulos" "$TMP/pag.html" "Elegir este módulo"
+contiene "iPhone: Mi plan neutro aparte (mi_plan_ios.php)" "$TMP/pag.html" 'id="mi-plan-ios"'
 sin_venta "iPhone Mi plan"
 no_contiene "iPhone: sin el precio de su plan" "$TMP/pag.html" 'class="mp-precio"'
 no_contiene "iPhone: sin «Cuánto pagas»" "$TMP/pag.html" "Cuánto pagas"
@@ -109,7 +111,8 @@ no_contiene "… sin Renovar" "$TMP/pag.html" ">Renovar<"
 echo "7. Demo terminada, plan vencido y cuenta pausada en el iPhone"
 sql "UPDATE negocios SET estado='prueba', prueba_hasta=CURRENT_DATE - 1 WHERE id=$NID" > /dev/null
 get "r=prueba_terminada" > /dev/null
-contiene "Demo terminada (texto neutro)" "$TMP/pag.html" "Tu demo terminó"
+contiene "Demo terminada (texto neutro, sin «demo»)" "$TMP/pag.html" "Tu acceso terminó"
+no_contiene "… sin «demo terminó»" "$TMP/pag.html" "demo terminó"
 contiene "… sus datos están guardados" "$TMP/pag.html" "Todo está guardado"
 sin_venta "iPhone demo terminada"
 sql "UPDATE negocios SET estado='activo', activo_hasta=CURRENT_DATE - 40 WHERE id=$NID" > /dev/null
@@ -127,11 +130,10 @@ get "r=prueba_terminada" > /dev/null
 contiene "Web: demo terminada con «contratar»" "$TMP/pag.html" "contratar"
 sql "UPDATE negocios SET estado='activo', activo_hasta=CURRENT_DATE + 30 WHERE id=$NID" > /dev/null
 
-echo "8. Pedir demo (registro) en el iPhone: el formulario sí, el WhatsApp de ventas no"
+echo "8. Pedir demo (registro) en el iPhone (29 nov 2026): ni el formulario ni el envío, lleva a Entrar (las cuentas las crea Tukán)"
 rm -f "$JAR"; iphone
-check "iPhone: Solicitar demo abre" "200" "$(get "r=registro")"
-contiene "… con el formulario" "$TMP/pag.html" 'id="form-demo"'
-sin_venta "iPhone registro"
+check "iPhone: ?r=registro lleva a Entrar" "302" "$(get "r=registro")"
+no_contiene "… sin el formulario" "$TMP/pag.html" 'id="form-demo"'
 web; get "r=registro" > /dev/null
 contiene "Web: Pedir demo por WhatsApp" "$TMP/pag.html" "wa.me/"
 

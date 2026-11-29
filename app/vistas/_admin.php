@@ -26,11 +26,11 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::
 <link rel="stylesheet" href="/assets/tukan-ui.css?v=<?= filemtime(RAIZ . '/public/assets/tukan-ui.css') ?>">
 <style>:root{ --tk-color:#D9822B; --tk-color-claro:#EBA35C; --tk-color-texto:#14213D; }</style>
 </head>
-<body class="tk admin-tk <?= $admin ? 'con-sesion' : 'sin-sesion tk-sin-menu' ?>">
+<body class="tk admin-tk <?= $admin ? 'con-sesion' : 'sin-sesion tk-sin-menu' ?><?= en_app_ios() ? ' tukan-ios' : '' ?>">
 <header class="tk-arriba no-imprimir">
     <div class="te-arriba-izq">
         <?php if ($admin): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="tk-menu">☰</button><?php endif; ?>
-        <a class="tk-marca" href="<?= e(url($admin ? 'admin' : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
+        <a class="tk-marca" href="<?= e(url($admin ? (en_app_ios() ? 'admin_negocios' : 'admin') : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
             <span><b>Panel Tukán</b><small>TuEvento · Superadministrador</small></span></a>
     </div>
     <?php if ($admin): ?>

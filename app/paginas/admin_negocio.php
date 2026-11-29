@@ -44,6 +44,8 @@ if (es_post()) {
         if ($m !== null) aviso($m, $pagoPlan->ultimoOk ? 'ok' : 'error');
     };
     try {
+        // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): solo la nueva contraseña del dueño (nada de pagos, plan, demo, módulos ni IA)
+        if (en_app_ios() && $accion !== 'clave') throw new RuntimeException(NO_EN_APP_IOS);
         switch ($accion) {
             case 'pago':
                 $r = $panel->registrarPago($id, $_POST);
@@ -145,6 +147,10 @@ $inicioSugerido = $planes->inicioSugerido($id)->format('Y-m-d');
 $modulosEstado = modulos()->estado($id);
 $catalogo = modulos()->catalogo();
 $pedidosModulos = modulos()->solicitudesDe($id);
+if (en_app_ios()) {   // iPhone: ficha neutra (app/vistas/admin_negocio_ios.php)
+    vista_admin('admin_negocio_ios', compact('negocio', 'claveNueva'), $negocio['nombre'] . ' · Panel Tukán');
+    return;
+}
 vista_admin('admin_negocio', compact('negocio', 'pagos', 'registro', 'listaPlanes', 'cotizaciones', 'inicioSugerido', 'claveNueva', 'correoDemo',
                                      'modulosEstado', 'catalogo', 'pedidosModulos'),
             $negocio['nombre'] . ' · Panel Tukán');

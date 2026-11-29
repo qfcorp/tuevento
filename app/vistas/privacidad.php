@@ -1,3 +1,4 @@
+<?php $ios = en_app_ios();   // app de iPhone (regla 3.1.1 de Apple, 29 nov 2026): sin pagos del plan ni el WhatsApp de ventas ?>
 <article class="bloque legal">
 <h1>Política de privacidad de TuEvento</h1>
 <p><small>Última actualización: 28 de octubre de 2026</small></p>
@@ -7,8 +8,8 @@
 <h2>Quién es el responsable</h2>
 <ul>
 <li><b>Cada local</b> (salón, quinta o hacienda) es el responsable de los datos de sus clientes, invitados y personal. TuEvento los guarda por cuenta del local.</li>
-<li><b>Tukán Software</b> es responsable de los datos de la cuenta del local (dueño, plan y pagos del plan).</li>
-<li>Contacto: <a href="mailto:info@tukansoftware.com">info@tukansoftware.com</a> · WhatsApp 098 366 2181.</li>
+<li><b>Tukán Software</b> es responsable de los datos de la cuenta del local <?= $ios ? '(dueño y datos de la cuenta).' : '(dueño, plan y pagos del plan).' ?></li>
+<li>Contacto: <a href="mailto:info@tukansoftware.com">info@tukansoftware.com</a><?= $ios ? '' : ' · WhatsApp 098 366 2181' ?>.</li>
 </ul>
 
 <h2>Qué datos guardamos</h2>
@@ -27,7 +28,7 @@
 <h2>Para qué los usamos</h2>
 <ul>
 <li>Para que el local pueda organizar sus fechas, cotizar, firmar contratos, cobrar, coordinar el día del evento y controlar el ingreso de invitados.</li>
-<li>Para cobrar y renovar el plan de TuEvento.</li>
+<?php if (!$ios): ?><li>Para cobrar y renovar el plan de TuEvento.</li><?php endif; ?>
 <li>No vendemos datos, no mostramos publicidad y no usamos los datos para otra cosa.</li>
 </ul>
 

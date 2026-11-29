@@ -12,6 +12,8 @@ if (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) === '/.we
 $pdfPublicos = ['/manual.pdf' => 'Manual_TuEvento.pdf', '/primeros_pasos.pdf' => 'TuEvento_Primeros_Pasos.pdf'];
 $rutaPdf = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
 if (isset($pdfPublicos[$rutaPdf])) {
+    // (29 nov 2026) App de iPhone (TukanIOS o cookie canal=ios): el manual trae precios de Tukán (regla 3.1.1 de Apple): no se da
+    if (str_contains((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 'TukanIOS') || ($_COOKIE['canal'] ?? '') === 'ios') { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); exit('No disponible.'); }
     $archivoPdf = dirname(__DIR__) . '/docs/' . $pdfPublicos[$rutaPdf];
     if (!is_file($archivoPdf)) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); exit('No encontrado.'); }
     header('Content-Type: application/pdf');
@@ -71,6 +73,14 @@ array_push($privadas, 'ayuda', 'ia_cotizacion'); $deCoordinador[] = 'ayuda';
 array_push($deAdmin, 'admin_faq', 'admin_demo_correo');
 
 $ruta = (string) ($_GET['r'] ?? 'inicio');
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): las pantallas del negocio de Tukán en el panel del súper usuario (planes y precios,
+// nueva demo, correo de la demo) no se abren dentro de la app; el resto del panel sí, sin precios (ver PAGINAS_NEGOCIO_IOS).
+if (en_app_ios() && in_array($ruta, PAGINAS_NEGOCIO_IOS, true)) {
+    http_response_code(403);
+    if (superadmin()) vista_admin('error', ['mensaje' => 'Esta pantalla no está disponible en la app.'], 'Panel Tukán');
+    else vista('error', ['mensaje' => 'Esta pantalla no está disponible en la app.'], 'TuEvento');
+    exit;
+}
 if (in_array($ruta, $deAdmin, true) && !superadmin()) {
     redirigir('admin_entrar');
 }
