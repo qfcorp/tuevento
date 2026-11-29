@@ -4,11 +4,8 @@ use TuEvento\{PanelTukan, WhatsApp};
 $wa = fn(array $n, string $msg) => WhatsApp::enlace($n['whatsapp'] ?: ($n['telefono'] ?: $n['dueno_telefono']), $msg);
 $primer = fn(?string $x) => explode(' ', trim((string) $x))[0];
 ?>
-<div class="cabecera tk-titulo-pagina">
-    <div><h1>Hola, <?= e($primer($admin['nombre'])) ?></h1>
-        <p>Así va TuEvento hoy, <?= date('d/m/Y') ?>.</p></div>
-    <a class="boton tk-boton" href="<?= e(url('admin_nuevo')) ?>">+ Nueva demo</a>
-</div>
+<div class="tk-saludo"><h1>👋 Hola, <?= e($primer($admin['nombre'])) ?></h1>
+    <p>Así va TuEvento hoy, <?= date('d/m/Y') ?>. Toque un botón para entrar a cada sección.</p></div>
 
 <div class="rejilla rejilla-4">
     <div class="bloque tk-tarjeta"><div class="cifra"><?= $r['total'] ?></div><p class="cifra-nombre">Negocios registrados · <?= $r['nuevos_semana'] ?> esta semana</p></div>
@@ -16,6 +13,8 @@ $primer = fn(?string $x) => explode(' ', trim((string) $x))[0];
     <div class="bloque tk-tarjeta"><div class="cifra"><?= dinero($r['mensual']) ?></div><p class="cifra-nombre">Ingreso mensual recurrente (lo que vale al mes lo pagado)</p></div>
     <div class="bloque tk-tarjeta"><div class="cifra"><?= dinero($r['cobrado_mes']) ?></div><p class="cifra-nombre">Cobrado este mes · <?= dinero($r['cobrado_anio']) ?> en el año</p></div>
 </div>
+
+<?= tk_botones_ir(tk_menu_admin(), ['admin_nuevo' => count($pedidos)], 'admin') ?>
 
 <section class="bloque tk-tarjeta" id="pedidos-demo">
     <h2>Pedidos de demo (<?= count($pedidos) ?>)</h2>

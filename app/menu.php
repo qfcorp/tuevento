@@ -74,3 +74,39 @@ function tk_iniciales(string $nombre): string
     $i = mb_substr($p[0] ?? '', 0, 1) . mb_substr($p[1] ?? '', 0, 1);
     return mb_strtoupper($i !== '' ? $i : '?');
 }
+
+/**
+ * Menú del SUPERADMINISTRADOR (Panel Tukán de TuEvento, 29 nov 2026): misma forma que tk_menu() para usar el kit común.
+ * Una sola definición para el menú de la izquierda y para los botones grandes del Inicio del panel.
+ */
+function tk_menu_admin(): array
+{
+    return [
+        ['Principal', [['admin', 'Inicio', '🏠', 'Cifras del mes y pedidos de demo']]],
+        ['Clientes', [['admin_negocios', 'Negocios', '🏢', 'Todos los salones: plan, módulos y entrar a su panel'],
+                      ['admin_nuevo', 'Nueva demo', '➕', 'Crear una demo para un cliente']]],
+        ['Ventas y ajustes', [['admin_planes', 'Planes y precios', '💳', 'Precios, módulos y planes del programa'],
+                              ['admin_faq', 'Preguntas IA', '🤖', 'Preguntas frecuentes del asistente de ayuda']]],
+    ];
+}
+
+/** A qué opción del menú del súper pertenece la pantalla actual. */
+function tk_menu_admin_actual(string $ruta): string
+{
+    return ['admin_negocio' => 'admin_negocios', 'admin_ver' => 'admin_negocios', 'admin_entrar' => 'admin_negocios'][$ruta] ?? $ruta;
+}
+
+/** Botones grandes con ícono para ir a cada sección, todos en una sola rejilla (3 columnas en celular, 6 en escritorio). $contadores: ruta => número. */
+function tk_botones_ir(array $menu, array $contadores = [], string $sin = ''): string
+{
+    $h = '<section class="tk-ir-seccion"><h2 class="tk-ir-titulo">Ir a</h2><div class="tk-ir">';
+    foreach ($menu as [, $opciones]) {
+        foreach ($opciones as [$r, $texto, $emoji, $ayuda]) {
+            if ($r === $sin) continue;
+            $n = (int) ($contadores[$r] ?? 0);
+            $h .= '<a class="tk-ir-boton" href="' . e(url($r)) . '"><span class="tk-ir-ico" aria-hidden="true">' . $emoji . '</span><b>' . e($texto) . '</b>'
+                . ($ayuda !== '' ? '<small>' . e($ayuda) . '</small>' : '') . ($n > 0 ? '<span class="tk-globito">' . $n . '</span>' : '') . '</a>';
+        }
+    }
+    return $h . '</div></section>';
+}
