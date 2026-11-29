@@ -1,4 +1,6 @@
 <?php
+// App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): el resumen trae ingresos, demos y pedidos de Tukán; en la app se va a la lista
+if (en_app_ios()) redirigir('admin_negocios');
 $panel = new TuEvento\PanelTukan(db());
 $pedidosDemo = new TuEvento\PedidosDemo(db());
 if (es_post()) {   // pedido de demo: contactado o descartado

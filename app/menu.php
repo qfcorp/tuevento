@@ -46,7 +46,7 @@ function tk_menu(array $u): array
         if ($mod('contratos')) $config[] = ['contrato', 'Plantillas de contrato', '✍️', 'Cláusulas y variables del contrato'];
         if ($mod('cuestionarios')) $config[] = ['cuestionarios', 'Formularios del evento', '📋', 'Preguntas para el cliente por tipo de evento'];
         $config[] = ['usuarios', 'Usuarios', '🧑‍💼', 'Vendedores y coordinadores'];
-        $config[] = ['tufactura', 'Factura electrónica', '🧾', 'Factura del SRI de cada pago, con TuFactura'];
+        if ($mod('facturacion') || !en_app_ios()) $config[] = ['tufactura', 'Factura electrónica', '🧾', en_app_ios() ? 'Factura del SRI de cada pago' : 'Factura del SRI de cada pago, con TuFactura'];   // iPhone: solo si ya la tiene
         $config[] = ['planes', 'Mi plan', '⭐', en_app_tienda() ? 'Tu plan y tus módulos' : 'Tus módulos, lo que pagas y lo que puedes agregar'];
     }
     $config[] = ['mi_cuenta', 'Mi cuenta', '👤', 'Contraseña y Telegram'];
@@ -81,6 +81,10 @@ function tk_iniciales(string $nombre): string
  */
 function tk_menu_admin(): array
 {
+    if (en_app_ios()) {   // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): sin Inicio (ingresos y demos), Nueva demo ni Planes y precios
+        return [['Clientes', [['admin_negocios', 'Negocios', '🏢', 'Todos los clientes y entrar a su panel']]],
+                ['Ajustes', [['admin_faq', 'Preguntas IA', '🤖', 'Preguntas frecuentes del asistente de ayuda']]]];
+    }
     return [
         ['Principal', [['admin', 'Inicio', '🏠', 'Cifras del mes y pedidos de demo']]],
         ['Clientes', [['admin_negocios', 'Negocios', '🏢', 'Todos los salones: plan, módulos y entrar a su panel'],

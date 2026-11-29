@@ -10,6 +10,10 @@ $nid = (int) $u['negocio_id'];
 $activo = FacturaTukan::activo($nid);
 $admin = es_admin_total($u);
 $titulo = 'Factura electrónica · ' . FacturaTukan::PROGRAMA;
+if (!$activo && en_app_ios()) {   // iPhone (regla 3.1.1 de Apple, 29 nov 2026): TuFactura es otro producto de Tukán; sin anunciarlo ni decir cómo tenerlo
+    vista('tufactura', ['html' => '<section class="tk-tarjeta bloque" data-tufactura-ios><h2>🧾 Factura electrónica</h2><p>La factura electrónica no está activa en esta cuenta.</p></section>'], $titulo);
+    return;
+}
 if (!$activo) {
     vista('tufactura', ['html' => (new \TukanFactura(db(), 'solo-para-mostrar-la-pagina', FacturaTukan::PROGRAMA))->pantalla($nid, ['modulo' => false, 'programa' => FacturaTukan::PROGRAMA, 'sin_compras' => en_app_tienda(),
         'pedir' => $admin && !en_app_tienda() ? url('planes', ['modulo' => \TukanFactura::MODULO]) : null])], $titulo);
