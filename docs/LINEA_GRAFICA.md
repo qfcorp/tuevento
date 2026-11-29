@@ -72,3 +72,8 @@ y `theme_color` de `public/manifest.json` (los íconos y la app de Google Play n
   confirmación llevan `data-sin-ocupado`).
 - **Contraste AA**: el puente oscurece dos colores del kit que no llegaban a 4,5:1 (texto gris sobre el fondo gris y blanco
   sobre el botón verde de WhatsApp). Cuando el kit lo corrija para todos, esas dos líneas del puente se quitan.
+
+## Panel Tukán (superadministrador) con el kit (29 nov 2026, pedido de Dimitry)
+- `app/vistas/_admin.php` ahora usa el kit: barra de color (logo «Tk», «Panel Tukán · TuEvento · Superadministrador», usuario, chip «Súper», Salir y «← Panel Tukán» si vino del central), menú lateral con emojis y secciones (☰ en celular). Ya NO hay menú de texto en una fila.
+- El menú se define una sola vez en `tk_menu_admin()` (`app/menu.php`): Inicio · Negocios, Nueva demo · Planes y precios, Preguntas IA · Salir.
+- El Inicio del súper (`app/vistas/admin.php`) trae saludo, cifras y botones grandes «Ir a» (`tk_botones_ir()`: 3 columnas en celular, 6 en escritorio; estilos al final de `app.css`). El kit no se tocó.

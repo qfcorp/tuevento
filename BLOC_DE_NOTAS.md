@@ -322,3 +322,7 @@ módulos de Tukán, ni botones, enlaces o formularios para pagar, contratar, cot
 - **Falta:** regenerar el PDF del manual (`bash docs/manual/generar/generar.sh`) en una máquina con el generador.
 
 - 13 nov 2026: **Aviso de datos reales en «Solicitar demo»** (pedido de Dimitry): «Usa tus datos reales. Los necesitamos para activar tu demo y, después, tu plan. Si están incompletos o no son verdaderos, no podremos preparar tu demo.» Prueba web nueva (`data-aviso-datos-reales`).
+
+## 29 nov 2026 · Panel del superadministrador con menú gráfico
+- Hecho: `_admin.php` con el kit común (barra de color + menú lateral con emojis + Inicio con botones grandes). Probado a 390 px y escritorio sin desplazamiento lateral; todas las pruebas web (`bash tests/run_web.sh`) siguen bien.
+- Servidor: volver a correr el instalador (README). No hay migraciones nuevas.

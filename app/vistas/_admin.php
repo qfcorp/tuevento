@@ -1,7 +1,12 @@
 <?php
-/** Diseño del panel del super administrador. @var string $contenido @var string $titulo @var ?array $admin */
+/**
+ * Diseño del panel del SUPERADMINISTRADOR (Panel Tukán) con la identidad gráfica común de Tukán (29 nov 2026):
+ * barra de color + menú lateral con emojis (en celular, botón ☰) + Inicio con botones grandes. Ver docs/LINEA_GRAFICA.md.
+ * @var string $contenido @var string $titulo @var ?array $admin
+ */
 $rutaActual = (string) ($_GET['r'] ?? '');
-$menuAdmin = ['admin' => 'Resumen', 'admin_negocios' => 'Negocios', 'admin_nuevo' => 'Nueva demo', 'admin_planes' => 'Planes y precios', 'admin_faq' => 'Preguntas IA'];
+$menuAdminTk = $admin ? tk_menu_admin() : [];
+$menuAdminActual = tk_menu_admin_actual($rutaActual);
 $avisos = tomar_avisos();
 // Si entró desde el Panel Tukán Central, botón para volver allá
 $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::config()) ? \TuEvento\TukanCentral::urlCentral() : null;
@@ -11,38 +16,53 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4A1E2A">
+<meta name="theme-color" content="#D9822B">
 <meta name="robots" content="noindex">
 <title><?= e($titulo) ?></title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css?v=<?= filemtime(RAIZ . '/public/assets/app.css') ?>">
 <?php foreach (glob(RAIZ . '/public/assets/mod_*.css') ?: [] as $css): ?>
 <link rel="stylesheet" href="/assets/<?= e(basename($css)) ?>?v=<?= filemtime($css) ?>">
 <?php endforeach; ?>
+<link rel="stylesheet" href="/assets/tukan-ui.css?v=<?= filemtime(RAIZ . '/public/assets/tukan-ui.css') ?>">
+<style>:root{ --tk-color:#D9822B; --tk-color-claro:#EBA35C; --tk-color-texto:#14213D; }</style>
 </head>
-<body class="admin">
-<?php if ($admin): ?>
-<header class="admin-barra">
-    <a class="admin-marca" href="<?= e(url('admin')) ?>"><span class="marca-sello" aria-hidden="true">Tk</span>
-        <span><strong>Panel Tukán</strong><small>TuEvento · super administrador</small></span></a>
-    <nav class="admin-menu" aria-label="Menú del panel">
-        <?php if ($volverCentral): ?><a class="admin-central" href="<?= e($volverCentral) ?>">← Panel Tukán</a><?php endif; ?>
-        <?php foreach ($menuAdmin as $r => $txt): ?>
-            <a href="<?= e(url($r)) ?>" class="<?= $rutaActual === $r || ($r === 'admin_negocios' && $rutaActual === 'admin_negocio') ? 'activo' : '' ?>"
-               <?= $rutaActual === $r ? 'aria-current="page"' : '' ?>><?= $txt ?></a>
-        <?php endforeach; ?>
-        <a href="<?= e(url('admin_salir')) ?>">Salir</a>
-    </nav>
+<body class="tk admin-tk <?= $admin ? 'con-sesion' : 'sin-sesion tk-sin-menu' ?>">
+<header class="tk-arriba no-imprimir">
+    <div class="te-arriba-izq">
+        <?php if ($admin): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="tk-menu">☰</button><?php endif; ?>
+        <a class="tk-marca" href="<?= e(url($admin ? 'admin' : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
+            <span><b>Panel Tukán</b><small>TuEvento · Superadministrador</small></span></a>
+    </div>
+    <?php if ($admin): ?>
+    <div class="tk-usuario">
+        <?php if ($volverCentral): ?><a class="tk-boton chico secundario" href="<?= e($volverCentral) ?>">← Panel Tukán</a><?php endif; ?>
+        <span class="tk-nombre">👤 <?= e($admin['nombre'] ?? 'Superadministrador') ?></span><span class="tk-rol">Súper</span>
+        <a class="tk-salir" href="<?= e(url('admin_salir')) ?>" title="Cerrar sesión">Salir</a>
+    </div>
+    <?php endif; ?>
 </header>
+<div class="tk-cuerpo">
+<?php if ($admin): ?>
+    <nav class="tk-menu no-imprimir" id="tk-menu" aria-label="Menú del panel">
+        <?php foreach ($menuAdminTk as [$tituloGrupo, $opciones]): ?>
+        <div class="tk-menu-titulo"><?= e($tituloGrupo) ?></div>
+        <?php foreach ($opciones as [$r, $texto, $emoji]): ?>
+        <a href="<?= e(url($r)) ?>"<?= $menuAdminActual === $r ? ' class="activo" aria-current="page"' : '' ?>><span class="tk-ico" aria-hidden="true"><?= $emoji ?></span> <?= e($texto) ?></a>
+        <?php endforeach; ?>
+        <?php endforeach; ?>
+        <div class="tk-menu-titulo">Mi cuenta</div>
+        <a href="<?= e(url('admin_salir')) ?>"><span class="tk-ico" aria-hidden="true">🚪</span> Salir</a>
+    </nav>
+    <div class="tk-fondo-menu"></div>
 <?php endif; ?>
-<main class="principal admin-principal" id="contenido">
+<main class="tk-contenido admin-principal" id="contenido">
     <?php foreach ($avisos as $a): ?>
-        <p class="aviso aviso-<?= e($a['tipo']) ?>" role="status"><?= e($a['texto']) ?></p>
+        <p class="tk-aviso <?= $a['tipo'] === 'error' ? 'mal' : ($a['tipo'] === 'ok' ? 'ok' : '') ?> te-aviso aviso-<?= e($a['tipo']) ?>" role="status"><?= e($a['texto']) ?></p>
     <?php endforeach; ?>
     <?= $contenido ?>
 </main>
+</div>
+<script src="/assets/tukan-ui.js?v=<?= filemtime(RAIZ . '/public/assets/tukan-ui.js') ?>" defer></script>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <script src="/assets/mod_modulos.js?v=<?= filemtime(RAIZ . '/public/assets/mod_modulos.js') ?>" defer></script>
 </body>
