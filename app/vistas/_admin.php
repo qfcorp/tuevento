@@ -19,6 +19,8 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::
 <meta name="theme-color" content="#D9822B">
 <meta name="robots" content="noindex">
 <title><?= e($titulo) ?></title>
+<link rel="icon" type="image/png" href="/assets/icono-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/app.css?v=<?= filemtime(RAIZ . '/public/assets/app.css') ?>">
 <?php foreach (glob(RAIZ . '/public/assets/mod_*.css') ?: [] as $css): ?>
 <link rel="stylesheet" href="/assets/<?= e(basename($css)) ?>?v=<?= filemtime($css) ?>">
@@ -30,7 +32,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::
 <header class="tk-arriba no-imprimir">
     <div class="te-arriba-izq">
         <?php if ($admin): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="tk-menu">☰</button><?php endif; ?>
-        <a class="tk-marca" href="<?= e(url($admin ? (en_app_ios() ? 'admin_negocios' : 'admin') : 'login')) ?>"><span class="tk-logo" aria-hidden="true">Tk</span>
+        <a class="tk-marca" href="<?= e(url($admin ? (en_app_ios() ? 'admin_negocios' : 'admin') : 'login')) ?>"><img src="/assets/icono-192.png" alt="" width="38" height="38">
             <span><b>Panel Tukán</b><small>TuEvento · Superadministrador</small></span></a>
     </div>
     <?php if ($admin): ?>
