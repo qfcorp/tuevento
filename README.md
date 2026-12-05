@@ -217,3 +217,8 @@ Las pruebas escritas con los planes de antes (Esencial, el plan del medio y el m
 
 ## App de iPhone: revisión estricta (29 nov 2026)
 En la app de iPhone (`?app=ios`, «TukanIOS») no se ve nada para pagar o contratar Tukán, no hay registro de negocios ni PDF del manual, el menú tiene «Borrar mi cuenta» y el súper usuario ve un panel reducido. Prueba: `bash tests/run_web.sh iphone` (`tests/web_122_iphone_estricto.sh`). Detalle en `docs/GOOGLE_PLAY.md`.
+
+## Idiomas
+Español, inglés, francés, portugués e italiano con **Tukán Idiomas v2** (`src/tukan_idiomas.php`, `src/idioma.php`, `idiomas/`): selector 🌐, idioma del
+negocio (migración `120_idiomas.sql`) para los PDF, WhatsApp, portal, contratos y fechas del cliente final. El SRI y los textos legales siguen en español.
+Diccionarios: `php bin/idiomas.php`. Prueba: `php tests/run_tests.php logica_140_idiomas`. Guía completa: `docs/IDIOMAS.md`.
