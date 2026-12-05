@@ -76,6 +76,9 @@ $num = fn(string $k) => e(rtrim(rtrim(number_format((float) $n[$k], 2, '.', ''),
             <div class="g-colores">
                 <?php foreach ($colores as $hex => $nom): ?>
                     <label title="<?= e($nom) ?>"><input type="radio" name="color" value="<?= e($hex) ?>" <?= strtoupper((string) $n['color']) === $hex ? 'checked' : '' ?>>
+        <div class="campo tk-campo"><label for="idioma">Idioma del negocio</label>
+            <select id="idioma" name="idioma"><?= tukan_idioma_opciones((string) ($n['idioma'] ?? 'es')) ?></select>
+            <small>Es el idioma de lo que ve tu cliente: cotizaciones, contratos y recibos en PDF, mensajes de WhatsApp, avisos y su portal. Tu pantalla la cambias con el botón 🌐 de arriba. Los documentos del SRI y los textos legales de Ecuador siguen en español.</small></div>
                         <span style="background:<?= e($hex) ?>"></span><span class="sr-only"><?= e($nom) ?></span></label>
                 <?php endforeach; ?>
             </div>

@@ -94,6 +94,8 @@ if (!in_array($ruta, array_merge($publicas, $privadas, $deAdmin), true) || !is_f
 if (in_array($ruta, $publicas, true) && !in_array($ruta, \TuEvento\Papelera::PUBLICAS_SIN_NEGOCIO, true)) {
     $papelera = new \TuEvento\Papelera(db());
     $nidPublico = $papelera->negocioDeRuta($ruta, $_GET);
+    if ($nidPublico) $GLOBALS['idioma_negocio_publico'] = $nidPublico;   // idioma por defecto de la página pública: el del negocio
+    tukan_idioma_iniciar();                                              // (Tukán Idiomas) empieza a traducir lo que se imprima
     $estadoPublico = $nidPublico === null ? 'normal' : $papelera->estadoPublico($nidPublico);
     if ($estadoPublico !== 'normal') {
         $borrado = $estadoPublico === 'eliminado';
@@ -129,6 +131,9 @@ if (in_array($ruta, $publicas, true) && !in_array($ruta, \TuEvento\Papelera::PUB
         exit;
     }
 }
+
+// Idiomas: el panel de Tukán (super administrador) queda en español; lo demás se traduce al idioma elegido (🌐)
+if (!in_array($ruta, $deAdmin, true) && $ruta !== 'admin_entrar') tukan_idioma_iniciar();
 
 if (in_array($ruta, $privadas, true)) {
     $u = requiere_sesion();

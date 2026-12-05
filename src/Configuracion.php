@@ -6,6 +6,8 @@ namespace TuEvento;
 use PDO;
 use RuntimeException;
 
+require_once __DIR__ . '/tukan_idiomas.php';
+
 /**
  * Configuración del negocio (solo el dueño): datos y página pública, reglas comerciales,
  * cobros en línea, plantilla de tareas, enlace del calendario de Google y WhatsApp de transmisiones.
@@ -65,14 +67,15 @@ final class Configuracion
         }
         $ciudad = self::texto($d, 'ciudad', 80) ?? 'Quito';
         $this->db->prepare('UPDATE negocios SET nombre = ?, razon_social = ?, ruc = ?, telefono = ?, whatsapp = ?, email = ?, direccion = ?,
-                                   ciudad = ?, mapa_url = ?, instagram = ?, facebook = ?, descripcion = ?, color = ? WHERE id = ?')
+                                   ciudad = ?, mapa_url = ?, instagram = ?, facebook = ?, descripcion = ?, color = ?, idioma = ? WHERE id = ?')
                  ->execute([$nombre, self::texto($d, 'razon_social', 150), $ruc ?: null,
                             self::telefono(self::texto($d, 'telefono', 20), 'teléfono'),
                             self::telefono(self::texto($d, 'whatsapp', 20), 'WhatsApp'),
                             $email ?: null, self::texto($d, 'direccion', 250), $ciudad,
                             self::enlace(self::texto($d, 'mapa_url', 400), 'Google Maps'), $instagram,
                             self::enlace(self::texto($d, 'facebook', 200), 'Facebook'),
-                            self::texto($d, 'descripcion', 3000), strtoupper($color), $negocioId]);
+                            self::texto($d, 'descripcion', 3000), strtoupper($color),
+                            isset(\tukan_idiomas()[(string) ($d['idioma'] ?? '')]) ? (string) $d['idioma'] : 'es', $negocioId]);
         if (array_key_exists('resenas_url', $d)) {
             $this->db->prepare('UPDATE negocios SET resenas_url = ? WHERE id = ?')
                      ->execute([self::enlace(self::texto($d, 'resenas_url', 300), 'reseñas de Google'), $negocioId]);
