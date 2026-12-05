@@ -65,6 +65,7 @@ $volverCentral = (!empty($_SESSION['desde_central']) && \TuEvento\TukanCentral::
 </main>
 </div>
 <script src="/assets/tukan-ui.js?v=<?= filemtime(RAIZ . '/public/assets/tukan-ui.js') ?>" defer></script>
+<?= idioma_js() ?>
 <script src="/assets/app.js?v=<?= filemtime(RAIZ . '/public/assets/app.js') ?>" defer></script>
 <script src="/assets/mod_modulos.js?v=<?= filemtime(RAIZ . '/public/assets/mod_modulos.js') ?>" defer></script>
 </body>
