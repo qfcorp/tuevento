@@ -38,4 +38,4 @@ if (es_post()) {
     }
 }
 $diasDemo = max(1, (int) planes()->ajuste('dias_prueba'));
-vista('registro', ['errores' => $errores, 'porCampo' => $porCampo, 'd' => $d, 'listo' => $listo, 'diasDemo' => $diasDemo, 'catalogo' => modulos()->catalogo()], 'Solicitar demo · TuEvento');
+vista('registro', ['errores' => $errores, 'porCampo' => $porCampo, 'd' => $d, 'listo' => $listo, 'diasDemo' => $diasDemo, 'catalogo' => array_diff_key(modulos()->catalogo(), array_flip(\TuEvento\Modulos::INCLUIDOS_EN_TODOS))], 'Solicitar demo · TuEvento');

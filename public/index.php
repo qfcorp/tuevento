@@ -25,6 +25,7 @@ if (isset($pdfPublicos[$rutaPdf])) {
     exit;
 }
 require dirname(__DIR__) . '/app/bootstrap.php';
+tukan_avisos_iniciar();   // Avisos de Tukán: atiende ?tukan_avisos=lista|evento (JSON) y termina; va ANTES del idioma para que no se traduzca
 tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)
 i18n_fechas_iniciar();    // y las fechas salen en el idioma elegido ("sábado 14 de noviembre" → "Saturday, November 14")
 
