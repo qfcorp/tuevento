@@ -132,6 +132,13 @@ Los avisos de TuEvento llegan a tu Telegram por el bot de **Tukán Software**: *
 - **Qué te llega:** pagos, firmas, consultas nuevas, cuotas por cobrar y los seguimientos del día.
 - Si usas **más de un programa Tukán**, conecta cada uno desde su pantalla; el bot es el mismo. Si no ves el botón, los avisos no están en tu plan o todavía no están activos en tu instalación: WhatsApp **098 366 2181**.
 
+## 19c. Avisos de Tukán (módulo «Avisos de Tukán», incluido en todos los planes)
+Tukán Software te manda **novedades, promociones, recordatorios y avisos urgentes**. Solo los ven el **dueño y los administradores**.
+- **Ventana al entrar:** como máximo **una por día**. **Entendido** la cierra; **No mostrar más** evita que ese aviso vuelva. La **urgente** no se cierra hasta tocar **Entendido**.
+- **Campanita 🔔** (arriba, junto a tu nombre): todos los avisos, con el número de los no leídos. **Marcar todo como leído** quita el número. Los recordatorios salen en una franja arriba, sin molestar.
+- Si el Panel de Tukán no contesta, TuEvento funciona igual. No cuesta, no cuenta entre los módulos a elegir del plan Básico y Tukán lo puede apagar por cuenta. No se confunde con el menú **Avisos** (la lista interna de pagos, firmas y cuotas).
+- Las demos (mientras duran), la app de iPhone y el súper usuario de Tukán mirando tu cuenta no muestran estos avisos.
+
 ## 20. Preguntas frecuentes
 - **¿Dos vendedores pueden vender la misma fecha?** No: lo impide la base de datos.
 - **¿Cuándo se separa la fecha?** Al completar la reserva. Mientras está cotizada, se retiene (botón **Retener** para dar más días).

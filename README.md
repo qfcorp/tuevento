@@ -71,6 +71,7 @@ en Mi plan solo ve el precio de lo que ya paga). Se cambian en Panel Tukán → 
 | Metas y reportes avanzados | Metas de ventas, embudo, ganancia por evento, comisiones | — |
 | Avisos por Telegram | Pagos, firmas, consultas, cuotas y seguimientos al celular | — |
 | Exportar a Excel y Google Calendar | Descargas para Excel y calendario externo | — |
+| Avisos de Tukán (incluido en todos los planes, sin precio; Tukán lo apaga por negocio) | Novedades, promociones y recordatorios de Tukán Software para el dueño y los administradores: ventana al entrar (una por día) y campanita 🔔. Ver [docs/AVISOS_TUKAN.md](docs/AVISOS_TUKAN.md) | — |
 | **Asistente IA** (**incluido en Completo**; en Básico, extra de $5 que no cuenta entre los 3) | Cotización a partir del mensaje de WhatsApp del cliente (borrador para revisar); tope de gasto mayor | — |
 
 - **Precio al mes** de cada cliente = plan + módulos extra (los primeros 3 del Básico, incluidos; los demás $5; el Asistente IA $3) − módulos quitados (o un **precio acordado** fijo). Es el que sugiere

@@ -1,6 +1,14 @@
 # Bloc de notas — TuEvento (salones de eventos, quintas y haciendas · marca Tukán)
 
-Última actualización: 25 de noviembre de 2026
+Última actualización: 4 de diciembre de 2026
+
+## Avisos de Tukán (4 dic 2026)
+- Hecho: ventana al entrar (una por día) + campanita 🔔 para el dueño y los administradores, con los mensajes que Dimitry escribe en el Panel Tukán Central → Más → Avisos. Pieza compartida `src/tukan_avisos.php` (copia sin cambios); guía en `docs/AVISOS_TUKAN.md`.
+- Módulo `avisos_tukan` (sin precio, en todos los planes con `Modulos::INCLUIDOS_EN_TODOS`, apagable por negocio, no se ofrece en Mi plan, registro ni editor de planes, no gasta los 3 módulos a elegir del Básico). Hay un menú «Avisos» de siempre (notificaciones internas): son cosas distintas.
+- No lo ven: vendedor, coordinador, consulta, demos (estado «prueba» y la cuenta del revisor de Google), súper usuario mirando, app de iPhone.
+- Pruebas: `tests/logica_140_avisos_tukan.php` y `tests/prueba_web_avisos.sh` (Chromium real con un Panel de prueba). Se actualizaron los conteos de módulos de las pruebas de lógica.
+- Manual: capítulo 19c «Avisos de Tukán» (PDF regenerado). La presentación de ventas no se tocó.
+- Falta en el servidor: volver a correr `deploy/instalar.sh` (crea `datos/avisos`) y que el programa esté conectado al Panel (`deploy/conectar_central.sh`). No hay migración nueva.
 
 ## 25 nov 2026 — Súper usuario: entra por el login normal con su clave y código de 2 pasos del Panel Tukán (también en la app de iPhone)
 - Antes: el súper usuario solo entraba con el botón «Entrar» del Panel Tukán Central; en el login normal (el que abre la app de iPhone) decía «Correo o contraseña incorrectos».
