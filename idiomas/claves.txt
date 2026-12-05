@@ -26,7 +26,6 @@ Enviar consulta
 Usamos tus datos solo para responderte.
 {s} · con
 de Tukán
-Cotización · {s}
 Hola Cliente, esta es tu cotización
 Total con IVA
 Por persona
@@ -323,6 +322,26 @@ Revisa que esté bien escrito ({n} letras y números, como aparece al pie del co
 Código de verificación
 El código está al pie de cada contrato, junto al código QR.
 con
+Validez
+Esta cotización es válida hasta el {s}. Pasada esa fecha, los precios pueden cambiar. La fecha del evento se asegura únicamente con el pago de la reserva.
+Generado con TuEvento · Tukán Software
+Página {s} de {s}
+Mírala y acéptala desde tu celular
+Escanea el código con la cámara para verla en línea, aceptarla o escribirnos por WhatsApp.
+TOTAL
+Precio por persona
+{n} invitados, IVA incluido
+personas
+evento
+unidades
+Fecha: {n}/{n}/{n} · Válida hasta: {n}/{n}/{n} · Estado: Aceptada
+CLIENTE
+Cédula/RUC: {n}
+Celular: {n}
+Correo: {s}
+EVENTO
+Horario: {n} a {n} · {s}
+Invitados: {n}
 Solicitar demo · TuEvento
 Salones de eventos, quintas y haciendas
 Prueba TuEvento {n} días: la clave te llega al correo
@@ -353,26 +372,7 @@ Factura electrónica con TuFactura
 Exportar a Excel y Google Calendar
 Sitio web
 Pedir demo por WhatsApp
-Fecha: {n}/{n}/{n} · Válida hasta: {n}/{n}/{n} · Estado: Aceptada
-CLIENTE
-Cédula/RUC: {n}
-Celular: {n}
-EVENTO
-Boda · {s}
-Invitados: {n}
-personas
-evento
-unidades
-Mírala y acéptala desde tu celular
-Escanea el código con la cámara para verla en línea, aceptarla o escribirnos por WhatsApp.
-TOTAL
-Precio por persona
-{n} invitados, IVA incluido
-Validez
-Esta cotización es válida hasta el {s}. Pasada esa fecha, los precios pueden cambiar. La fecha del evento se asegura únicamente con el pago de la reserva.
-Generado con TuEvento · Tukán Software
 Powered by TCPDF (www.tcpdf.org)
-Evento {s} · {n}/{n}/{n} · Estado: Firmado
 Recibo N.º {n}
 FECHA DEL PAGO
 VALOR RECIBIDO
@@ -382,11 +382,19 @@ La cantidad de
 Abono al evento
 Saldo después de este pago
 PLAN DE PAGOS DEL EVENTO (HOY)
+Por concepto de
+Evento
+Forma de pago
+Transferencia
+Concepto
+Vence
+Valor
+Estado
+Pagada
+Pendiente
 Recibí conforme · {s}
 Cliente · {s}
 Este recibo no reemplaza a la factura. Si necesitas factura, pídela al local con tus datos.
-Recibo N.º {n} · emitido el {n}/{n}/{n} {n} · {s}
-Cédula / RUC {n}
 VALOR DEL EVENTO
 PAGADO
 SALDO
@@ -394,12 +402,19 @@ VENCIDO
 PLAN DE PAGOS
 PAGOS RECIBIDOS
 Estado de cuenta al {s}. Este documento no reemplaza a la factura.
+Pagado
+Fecha
+Recibo
 Lista de invitados
 invitados ·
 pases ·
 confirmados · {n} no asisten · {n} pendientes
 Familia ({n} · {n} pases)
 Entró
+Nombre
+Pases
+Respuesta
+Ingresó
 Plano de mesas
 {n} invitados sin mesa
 Sin mesa asignada
@@ -414,3 +429,85 @@ Formulario del evento · {s}
 de {n} preguntas respondidas
 El cliente todavía no responde el formulario.
 Sin responder:
+Detalle
+Cantidad
+Precio
+Personal
+Saldo
+Estado de cuenta
+Qué incluye
+Notas
+Condiciones
+Hora
+Lugar
+Código
+Dirección
+Verificar
+Por responder
+Escribir por WhatsApp
+Llamar
+Obligatoria
+Guardar
+Pendientes
+Celular
+Grupo
+(opcional)
+Agregar
+Todos los grupos
+Buscar
+Quitar filtros
+Editar
+Cambiar
+Ahora
+Hola {s}, te saludamos de {s}.
+Te recordamos que tu pago "{s}" por ${n} vence el {n}/{n}.
+Puedes ver tu plan de pagos y subir tu comprobante aquí:
+¡Gracias!
+Este es tu portal del evento, donde ves tu plan de pagos, tus documentos y puedes subir tus comprobantes:
+Con mucha alegría te invitamos a *{s}*.
+Tu invitación es para {n} personas.
+Confirma tu asistencia aquí (ahí también está tu código QR para la entrada):
+¡Te esperamos!
+¡Hola, {s}!
+Mesa redonda
+Redonda
+Mesa rectangular
+Rectangular
+Mesa imperial o de honor
+Imperial
+Pista de baile
+Pista
+Tarima o escenario
+Tarima
+Barra
+Buffet
+Dulces
+Cabina DJ
+Entrada
+Baños
+Columna u obstáculo
+Columna
+Texto libre
+Por definir
+Lugar por definir
+Dónde
+Pago
+Mis pagos
+Por cobrar
+Hasta
+Tu nombre
+Celular (WhatsApp)
+Correo
+— Elegir —
+Otro
+Mensaje
+Privacidad
+Lugar preferido
+{n} personas × ${n}
+{n} unidades × ${n}
+{n} evento × ${n}
+Cotización · {s}
+Evento {s} · {n}/{n}/{n} · Estado: Firmado
+Recibo N.º {n} · emitido el {n}/{n}/{n} {n} · {s}
+Cédula / RUC {n}
+Boda · {s}

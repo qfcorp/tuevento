@@ -461,27 +461,27 @@ function vista_publica(string $nombre, array $datos = [], string $titulo = 'TuEv
 {
     extract($datos, EXTR_SKIP);
     // Idioma del cliente final: si no eligió uno (?lang= o cookie), el de su ficha de cliente o, si no, el del negocio
-    $sinEleccion = empty($_COOKIE['idioma']) && !isset(tukan_idiomas()[(string) ($_GET['lang'] ?? '')]);
-    if ($sinEleccion && !getenv('IDIOMA_PRUEBA')) {
-        $cid = $nid = null;
-        $fuentes = $datos + ['marca' => $marca];
-        foreach (['ev', 'c', 'k', 'i', 'oc', 'negocio', 'neg', 'marca'] as $kd) {
-            $f = $fuentes[$kd] ?? null;
-            if (!is_array($f)) continue;
-            $cid ??= isset($f['cliente_id']) ? (int) $f['cliente_id'] : null;
-            $nid ??= isset($f['negocio_id']) ? (int) $f['negocio_id'] : (in_array($kd, ['negocio', 'neg'], true) && isset($f['id']) ? (int) $f['id'] : null);
+    $i18nSin = empty($_COOKIE['idioma']) && !isset(tukan_idiomas()[(string) ($_GET['lang'] ?? '')]);
+    if ($i18nSin && !getenv('IDIOMA_PRUEBA')) {
+        $i18nCid = $i18nNid = null;
+        $i18nFuentes = $datos + ['marca' => $marca];
+        foreach (['ev', 'c', 'k', 'i', 'oc', 'negocio', 'neg', 'marca'] as $i18nK) {
+            $i18nF = $i18nFuentes[$i18nK] ?? null;
+            if (!is_array($i18nF)) continue;
+            $i18nCid ??= isset($i18nF['cliente_id']) ? (int) $i18nF['cliente_id'] : null;
+            $i18nNid ??= isset($i18nF['negocio_id']) ? (int) $i18nF['negocio_id'] : (in_array($i18nK, ['negocio', 'neg'], true) && isset($i18nF['id']) ? (int) $i18nF['id'] : null);
         }
-        $GLOBALS['te_idioma_pagina'] = idioma_del_cliente($cid, $nid);
+        $GLOBALS['te_idioma_pagina'] = idioma_del_cliente($i18nCid, $i18nNid);
         tukan_idioma_actual(true);
     }
     ob_start();
     require RAIZ . "/app/vistas/$nombre.php";
     $contenido = ob_get_clean();
     // Si el idioma no se pudo saber al arrancar (se sabe recién aquí), la página pública se traduce aquí mismo
-    $manual = !isset($GLOBALS['__tukan_traduciendo']) && tukan_idioma_actual() !== 'es';
-    if ($manual) ob_start();
+    $i18nManual = !isset($GLOBALS['__tukan_traduciendo']) && tukan_idioma_actual() !== 'es';
+    if ($i18nManual) ob_start();
     require RAIZ . '/app/vistas/_publico.php';
-    if ($manual) echo i18n_html((string) ob_get_clean(), tukan_idioma_actual());
+    if ($i18nManual) echo i18n_html((string) ob_get_clean(), tukan_idioma_actual());
 }
 
 function planes(): \TuEvento\Planes

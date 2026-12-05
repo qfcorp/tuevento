@@ -117,16 +117,19 @@ function i18n_fechas_iniciar(): void
 function i18n_mensaje(string $t, string $l): string
 {
     if ($l === 'es' || trim($t) === '') return $t;
-    $t = i18n_fechas($t, $l);
+    // Primero el diccionario (línea por línea y frase por frase) y al final las fechas: así una línea «📅 miércoles 13 de enero» no estorba
     $partes = preg_split('#(https?://\S+)#u', $t, -1, PREG_SPLIT_DELIM_CAPTURE);
     foreach ($partes as $i => $p) {
         if ($i % 2 === 1 || trim($p) === '') continue;      // enlaces y espacios
-        $ini = (string) preg_replace('/^(\s*).*$/su', '$1', $p);
-        $fin = (string) preg_replace('/^.*?(\s*)$/su', '$1', $p);
-        $frases = preg_split('/(?<=[.!?])\s+/u', trim($p)) ?: [trim($p)];
-        $partes[$i] = $ini . implode(' ', array_map(fn ($f) => tukan_tr($f, $l), $frases)) . $fin;
+        $trozos = preg_split('/((?<=[.!?])[ \t]+|\s*\n\s*)/u', $p, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$p];
+        foreach ($trozos as $j => $x) if ($j % 2 === 0 && trim($x) !== '') {
+            // los íconos del principio y del final (✨ 📅 🎟️) quedan donde están; se traduce lo de en medio
+            preg_match('/^([\p{So}\p{Sk}\x{FE0F}\x{200D}\s]*)(.*?)([\p{So}\p{Sk}\x{FE0F}\x{200D}\s]*)$/su', $x, $m);
+            $trozos[$j] = $m[1] . ($m[2] === '' ? '' : tukan_tr($m[2], $l)) . $m[3];
+        }
+        $partes[$i] = implode('', $trozos);
     }
-    return implode('', $partes);
+    return i18n_fechas(implode('', $partes), $l);
 }
 
 /** Respuesta JSON para el cliente final: traduce los textos que se le muestran (error, mensaje, texto…) al idioma de la página. */

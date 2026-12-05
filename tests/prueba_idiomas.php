@@ -48,6 +48,11 @@ check('HTML: el texto legal del contrato queda en español y con su fecha', true
 check('PDF texto', 'Your payments', i18n_texto('Tus pagos', 'en'));
 check('PDF html', true, str_contains(i18n_html('<b>Tus pagos</b>', 'fr'), 'Vos paiements'));
 check('PDF: en español no toca nada', 'Tus pagos', i18n_texto('Tus pagos', 'es'));
+// Mensajes de WhatsApp (frase por frase, íconos y fechas)
+$m = i18n_mensaje("✨ ¡Hola, Ana! ✨\n\nCon mucha alegría te invitamos a *Boda de Ana*.\n\n📅 miércoles 13 de enero de 2027\n🎟️ Tu invitación es para 2 personas.\n\nConfirma tu asistencia aquí (ahí también está tu código QR para la entrada):\nhttps://x.ec/a?t=1\n\n¡Te esperamos!", 'en');
+check('WhatsApp invitación en inglés', true, str_contains($m, '✨ Hi, Ana! ✨') && str_contains($m, 'invite you to *Boda de Ana*') && str_contains($m, 'Wednesday, January 13, 2027') && str_contains($m, 'We look forward to seeing you!') && str_contains($m, 'https://x.ec/a?t=1'));
+check('WhatsApp recordatorio de pago en francés', true, str_contains(i18n_mensaje('Hola Luis, te saludamos de Quinta Sol. Te recordamos que tu pago "Cuota 2" por $50,00 vence el 17/12.', 'fr'), 'Bonjour Luis'));
+check('WhatsApp en español no cambia', 'Hola Luis, ¡Gracias!', i18n_mensaje('Hola Luis, ¡Gracias!', 'es'));
 echo "\n==================================================\n";
 echo "Resultado: $ok correctas, " . count($fallos) . " fallidas\n";
 foreach ($fallos as $f) echo "  - $f\n";
