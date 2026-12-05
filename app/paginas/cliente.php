@@ -1,5 +1,5 @@
 <?php
-use TuEvento\{Eventos, Ventas};
+use TuEvento\{Eventos, Idioma, Ventas};
 
 /**
  * Ficha del cliente: datos editables, sus eventos, actividades, WhatsApp, total contratado y pagado.
@@ -30,6 +30,7 @@ if (es_post()) {
             foreach (['nombre', 'telefono', 'identificacion', 'email', 'direccion', 'origen', 'notas'] as $k) $d[$k] = campo($k);
             if ($conFactura) foreach (['pais', 'ciudad'] as $k) $d[$k] = campo($k);
             $ventas->editarCliente($nid, $id, $d);
+            Idioma::guardarCliente(db(), $nid, $id, (string) ($_POST['idioma'] ?? ''));
             aviso('Ficha guardada.');
             redirigir('cliente', ['id' => $id]);
         }

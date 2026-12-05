@@ -6,7 +6,7 @@ $nid = (int) $u['negocio_id'];
 $eventos = new Eventos(db());
 $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
 $error = null;
-$d = ['nombre' => '', 'telefono' => '', 'identificacion' => '', 'email' => '', 'origen' => ''];
+$d = ['nombre' => '', 'telefono' => '', 'identificacion' => '', 'email' => '', 'origen' => '', 'idioma' => ''];
 $conFactura = modulo_activo($u, 'facturacion');   // País y ciudad del cliente: solo si el negocio tiene TuFactura
 if ($conFactura) $d += ['pais' => \TuEvento\FacturaTukan::PAIS_DEFECTO, 'ciudad' => ''];
 
@@ -20,6 +20,7 @@ if (es_post()) {
         }
         $antes = (int) db()->query('SELECT count(*) FROM clientes WHERE negocio_id = ' . $nid)->fetchColumn();
         $id = $eventos->guardarCliente($nid, $d);
+        if ($d['idioma'] !== '') \TuEvento\Idioma::guardarCliente(db(), $nid, $id, $d['idioma']);   // idioma del cliente final (PDF, mensajes, portal)
         $despues = (int) db()->query('SELECT count(*) FROM clientes WHERE negocio_id = ' . $nid)->fetchColumn();
         aviso($despues > $antes ? 'Cliente guardado.' : 'Ese celular o cédula ya era de un cliente: abrimos su ficha.');
         redirigir('cliente', ['id' => $id]);

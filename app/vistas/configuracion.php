@@ -56,6 +56,9 @@ $num = fn(string $k) => e(rtrim(rtrim(number_format((float) $n[$k], 2, '.', ''),
             <div class="campo tk-campo"><label for="ciudad">Ciudad</label>
                 <input type="text" id="ciudad" name="ciudad" value="<?= $f('ciudad') ?>" maxlength="80"></div>
         </div>
+        <div class="campo tk-campo"><label for="idioma">Idioma del negocio</label>
+            <select id="idioma" name="idioma"><?= tukan_idioma_opciones((string) ($n['idioma'] ?? 'es') ?: 'es') ?></select>
+            <small>Es el idioma de los PDF, mensajes y portal de los clientes que no tienen uno propio (se elige en la ficha de cada cliente).</small></div>
         <div class="campo tk-campo"><label for="direccion">Dirección</label>
             <input type="text" id="direccion" name="direccion" value="<?= $f('direccion') ?>" maxlength="250" placeholder="Vía a Tumbaco km 5, junto a…"></div>
         <div class="campo tk-campo"><label for="mapa_url">Enlace de Google Maps</label>

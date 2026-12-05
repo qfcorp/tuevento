@@ -55,6 +55,7 @@ $fmt = fn(?string $ts) => $ts ? fecha_corta(substr($ts, 0, 10), false) . ' ' . s
                 <input type="text" id="direccion" name="direccion" value="<?= e($d['direccion']) ?>" maxlength="250">
             </div>
             <?php if (modulo_activo($u, 'facturacion')): $pcPais = $d['pais'] ?? ''; $pcCiudad = $d['ciudad'] ?? ''; $pcPrefijo = ''; require RAIZ . '/app/vistas/_pais_ciudad.php'; endif; ?>
+            <?php $icSel = (string) ($d['idioma'] ?? ''); $icPrefijo = ''; require RAIZ . '/app/vistas/_idioma_cliente.php'; ?>
             <div class="campo tk-campo">
                 <label for="origen">¿Cómo nos conoció?</label>
                 <select id="origen" name="origen">

@@ -217,3 +217,6 @@ Las pruebas escritas con los planes de antes (Esencial, el plan del medio y el m
 
 ## App de iPhone: revisión estricta (29 nov 2026)
 En la app de iPhone (`?app=ios`, «TukanIOS») no se ve nada para pagar o contratar Tukán, no hay registro de negocios ni PDF del manual, el menú tiene «Borrar mi cuenta» y el súper usuario ve un panel reducido. Prueba: `bash tests/run_web.sh iphone` (`tests/web_122_iphone_estricto.sh`). Detalle en `docs/GOOGLE_PLAY.md`.
+
+## Idiomas
+Español, inglés, francés, portugués e italiano (el cliente final ve todo en su idioma). Ver `docs/IDIOMAS.md`. Prueba: `php tests/prueba_idiomas.php`.

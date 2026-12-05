@@ -346,3 +346,10 @@ Para enviar la app de iPhone (WKWebView que abre `https://tuevento.tukanec.com/?
 - Código nuevo: `src/TukanCentralLectura.php` (modular: otras lecturas se agregan ahí y en `OPERACIONES`); en `src/TukanCentralV2.php` solo el gancho en `ejecutar` y `ejecutarLectura`.
 - Pruebas: `tests/logica_96b_central_lectura.php` (40 comprobaciones: filtros, rangos, mensajes ≤ 3500 y ≤ 6, aislamiento entre negocios, rechazos y huella de TODAS las tablas sin cambios) y `tests/web_96b_central_lectura.sh` (HTTP firmado contra el sitio de prueba). Suite de lógica completa: sin fallas nuevas (quedan 2 de antes: `logica_114` por fechas y `logica_95_super_login` por el puerto de prueba).
 - Falta: que el bot de soporte (TuWhatsApp) pida esta operación; el manual de usuario no cambia (es del conector, no de la pantalla).
+
+
+## Idiomas (4 dic 2026)
+- Español, inglés, francés, portugués e italiano con la pieza compartida Tukán Idiomas v2 (ver `docs/IDIOMAS.md`).
+- El cliente final (portal, cotización, contrato, invitados, WhatsApp, PDF) ve todo en SU idioma; texto legal del contrato y SRI quedan en español.
+- Pendiente: pantallas internas del equipo (unos 1.500 textos), política de privacidad, Telegram. Migración nueva: `120_idiomas.sql`.
+- Pruebas: `php tests/prueba_idiomas.php` y `IDIOMA=en bash tests/idiomas_recorrido.sh`.

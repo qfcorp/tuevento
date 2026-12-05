@@ -25,6 +25,8 @@ if (isset($pdfPublicos[$rutaPdf])) {
     exit;
 }
 require dirname(__DIR__) . '/app/bootstrap.php';
+tukan_idioma_iniciar();   // si el idioma no es español, la página se traduce al final (JSON, PDF y descargas no)
+i18n_fechas_iniciar();    // y las fechas salen en el idioma elegido ("sábado 14 de noviembre" → "Saturday, November 14")
 
 /*
  * Rutas de TuEvento: /?r=<ruta>. Cada ruta es un archivo app/paginas/<ruta>.php
