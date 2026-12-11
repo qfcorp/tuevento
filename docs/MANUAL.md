@@ -139,6 +139,10 @@ Tukán Software te manda **novedades, promociones, recordatorios y avisos urgent
 - Si el Panel de Tukán no contesta, TuEvento funciona igual. No cuesta, no cuenta entre los módulos a elegir del plan Básico y Tukán lo puede apagar por cuenta. No se confunde con el menú **Avisos** (la lista interna de pagos, firmas y cuotas).
 - Las demos (mientras duran), la app de iPhone y el súper usuario de Tukán mirando tu cuenta no muestran estos avisos.
 
+## 19d. Bienvenida de Tukán (módulo «Bienvenida de Tukán», incluido en todos los planes)
+Cuando creas tu cuenta, TuEvento te saluda con una ventana: **«Estamos para ayudarte en tus primeros pasos»**. Toca el botón verde de **WhatsApp** y escribes directo a Tukán Software (098 366 2181) con el mensaje ya listo. La ventana sale **una sola vez**; después queda un botoncito **💬 ¿Ayuda?** abajo a la izquierda durante los primeros 30 días (tiene una ✕ para ocultarlo).
+- La ven el **dueño y los administradores**; vendedores, coordinadores y consulta no. No cuesta, no cuenta entre los módulos a elegir del plan Básico y Tukán la puede apagar por cuenta.
+
 ## 20. Preguntas frecuentes
 - **¿Dos vendedores pueden vender la misma fecha?** No: lo impide la base de datos.
 - **¿Cuándo se separa la fecha?** Al completar la reserva. Mientras está cotizada, se retiene (botón **Retener** para dar más días).
