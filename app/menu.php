@@ -49,6 +49,7 @@ function tk_menu(array $u): array
         if ($mod('facturacion') || !en_app_ios()) $config[] = ['tufactura', 'Factura electrónica', '🧾', en_app_ios() ? 'Factura del SRI de cada pago' : 'Factura del SRI de cada pago, con TuFactura'];   // iPhone: solo si ya la tiene
         $config[] = ['planes', 'Mi plan', '⭐', en_app_tienda() ? 'Tu plan y tus módulos' : 'Tus módulos, lo que pagas y lo que puedes agregar'];
     }
+    if ($mod('acortador')) $config[] = ['acortador', 'Achicar enlaces', '🔗', 'Enlaces cortos para WhatsApp, redes y QR'];   // 🔗 módulo «acortador» (todos los usuarios)
     $config[] = ['mi_cuenta', 'Mi cuenta', '👤', 'Contraseña y Telegram'];
     $config[] = ['ayuda', 'Ayuda', '❓', 'Pregunte cómo hacer algo y le respondemos al instante'];
 

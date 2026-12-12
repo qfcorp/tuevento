@@ -74,6 +74,8 @@ $privadas[] = 'puntaje_proveedores'; $deCoordinador[] = 'puntaje_proveedores';
 // del módulo «Asistente IA»; el súper usuario revisa las preguntas frecuentes y manda la demo por correo
 array_push($privadas, 'ayuda', 'ia_cotizacion'); $deCoordinador[] = 'ayuda';
 array_push($deAdmin, 'admin_faq', 'admin_demo_correo');
+// 🔗 Achicar enlaces (12 dic 2026, pieza src/tukan_acortador.php): herramienta para todos los usuarios (también el coordinador); módulo «acortador»
+$privadas[] = 'acortador'; $deCoordinador[] = 'acortador';
 
 $ruta = (string) ($_GET['r'] ?? 'inicio');
 // App de iPhone (regla 3.1.1 de Apple, 29 nov 2026): las pantallas del negocio de Tukán en el panel del súper usuario (planes y precios,
